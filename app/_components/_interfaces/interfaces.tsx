@@ -5,7 +5,7 @@ export interface IArticle {
   title: string;
   slug: string;
   url: string;
-  image: string | null;
+  image?: string | null;
   cta?: string;
   symbol?: {
     url: string;

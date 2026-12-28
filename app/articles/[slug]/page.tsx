@@ -80,7 +80,7 @@ const Page = async ({ params }: { params: Promise<{ slug: string }> }) => {
   try {
     const data = await getArticleData(slug);
     const content = data.content.html;
-    const headerImg = data.headerImage.url;
+    const headerImg = data.headerImage?.url;
     const sanitizedHtml = DOMPurify.sanitize(content);
     const parsedHtml = html(sanitizedHtml, replaceImgWithNextImage);
     return (
@@ -108,7 +108,7 @@ const Page = async ({ params }: { params: Promise<{ slug: string }> }) => {
                 quality={95}
                 width={1400}
                 height={800}
-                src={data.headerImage.url}
+                src={headerImg}
                 alt={data?.title}
                 className={styles.headerImg}
               />
